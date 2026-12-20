@@ -1,0 +1,6 @@
+{
+  "workbench.editorAssociations": {
+    "*.ts": "default",
+    "*.d.ts": "default"
+  }
+}

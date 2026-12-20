@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-serif: var(--font-newsreader), Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-muted: var(--surface-muted);
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-hairline: var(--hairline);
+  --color-hairline-strong: var(--hairline-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-rose-heart: var(--rose-heart);
+}
+
+:root {
+  --paper: #faf7f2;
+  --surface: #fffdf9;
+  --surface-hover: #f5f0e8;
+  --surface-muted: #efeae1;
+  --ink: #1c1917;
+  --ink-secondary: #4a4540;
+  --ink-muted: #78716a;
+  --hairline: #e6dfd5;
+  --hairline-strong: #d5ccc0;
+  --accent: #1c1917;
+  --accent-ink: #faf7f2;
+  --rose-heart: #be123c;
+  --shadow-card: 0 1px 2px rgba(28, 25, 23, 0.04), 0 8px 24px -12px rgba(28, 25, 23, 0.08);
+  --shadow-card-hover: 0 4px 12px rgba(28, 25, 23, 0.06), 0 18px 40px -16px rgba(28, 25, 23, 0.14);
+  --shadow-menu: 0 12px 36px -8px rgba(28, 25, 23, 0.16), 0 0 0 1px rgba(28, 25, 23, 0.06);
+  --shimmer-base: #efeae1;
+  --shimmer-highlight: #f8f4ed;
+}
+
+.dark {
+  --paper: #141210;
+  --surface: #1d1a17;
+  --surface-hover: #25211d;
+  --surface-muted: #26221e;
+  --ink: #f4efe6;
+  --ink-secondary: #cbc3b8;
+  --ink-muted: #938a80;
+  --hairline: #2d2824;
+  --hairline-strong: #3e3731;
+  --accent: #f4efe6;
+  --accent-ink: #141210;
+  --rose-heart: #fb7185;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.45);
+  --shadow-card-hover: 0 6px 18px rgba(0, 0, 0, 0.38), 0 20px 44px -16px rgba(0, 0, 0, 0.6);
+  --shadow-menu: 0 16px 40px -8px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(244, 239, 230, 0.08);
+  --shimmer-base: #24201c;
+  --shimmer-highlight: #2f2a25;
+}
+
+* {
+  border-color: var(--hairline);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  transition: background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow-x: hidden;
+}
+
+/* Subtle paper grain overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.025;
+  background-image: radial-gradient(var(--ink) 0.5px, transparent 0.5px);
+  background-size: 16px 16px;
+}
+
+.dark body::before {
+  opacity: 0.03;
+}
+
+.card-shadow {
+  box-shadow: var(--shadow-card);
+}
+
+.card-shadow-hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.menu-shadow {
+  box-shadow: var(--shadow-menu);
+}
+
+/* Shimmer animation for skeleton handoff */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    105deg,
+    var(--shimmer-base) 25%,
+    var(--shimmer-highlight) 50%,
+    var(--shimmer-base) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Delicate selection styling */
+::selection {
+  background-color: rgba(180, 83, 9, 0.2);
+  color: var(--ink);
+}
+
+.dark ::selection {
+  background-color: rgba(251, 191, 36, 0.22);
+  color: var(--ink);
+}
